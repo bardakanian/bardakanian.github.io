@@ -185,7 +185,9 @@ h3 { font-size: 1.25rem; }
 .project-relevance { padding-left: 1rem; border-left: 3px solid var(--accent); }
 .project-relevance strong { color: var(--text); }
 .customer-success-card { background: var(--surface-soft); }
-.marginpilot-card { background: var(--surface); }
+.photo-library-card { background: var(--surface); }
+.project-facts { margin: 0 0 1.25rem; padding-left: 1.1rem; color: var(--muted); }
+.project-facts li + li { margin-top: .3rem; }
 .side-projects-card { grid-column: 1 / -1; margin-top: 1rem; }
 .side-projects-card h3 { margin: .25rem 0 1.25rem; font-size: 1.35rem; }
 .side-project-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
