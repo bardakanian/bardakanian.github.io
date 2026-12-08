@@ -21,30 +21,17 @@
   <meta name="twitter:description" content="MBA candidate with enterprise cloud support experience, translating customer needs into clear solutions, improved workflows, and measurable business value.">
   <meta name="twitter:image" content="https://bardakanian.github.io/behnam-ardakanian-2026.jpg">
   <meta name="twitter:image:alt" content="Portrait of Behnam Ardakanian">
-  <meta name="theme-color" content="#0b1f33">
+  <meta name="theme-color" content="#171513">
   <title>Behnam Ardakanian | Customer Success &amp; Technical Account Management</title>
   <script>
-    (() => {
-      const allowedThemes = ['system', 'light', 'dark'];
-      let preference = 'system';
-      try {
-        const savedTheme = localStorage.getItem('theme-preference');
-        if (allowedThemes.includes(savedTheme)) preference = savedTheme;
-      } catch (error) {
-        // Continue with the visitor's system preference when storage is unavailable.
-      }
-      const resolvedTheme = preference === 'system'
-        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-        : preference;
-      document.documentElement.dataset.theme = resolvedTheme;
-      document.documentElement.dataset.themePreference = preference;
-      document.documentElement.style.colorScheme = resolvedTheme;
-    })();
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('reveal-ready');
+    }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-06">
+  <link rel="stylesheet" href="styles.css?v=2026-12-07">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,20 +44,10 @@
       <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
       <a href="#leadership">Leadership</a>
       <a href="#education">Education</a>
-      <div class="theme-control">
-        <label class="sr-only" for="theme-select">Color theme</label>
-        <select id="theme-select" aria-label="Color theme">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-        <span id="theme-status" class="sr-only" aria-live="polite"></span>
-      </div>
       <a class="nav-cta" href="https://www.linkedin.com/in/behnamardakanian" target="_blank" rel="noopener noreferrer">Connect</a>
     </nav>
   </header>
@@ -84,10 +61,12 @@
         <p class="hero-lede">MBA candidate with enterprise cloud support experience, translating customer needs into clear solutions, improved workflows, and measurable business value.</p>
         <div class="hero-actions">
           <a class="button primary" href="#projects">See featured projects</a>
-          <a class="button secondary" href="https://www.linkedin.com/in/behnamardakanian" target="_blank" rel="noopener noreferrer">View LinkedIn <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="https://github.com/bardakanian" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="behnam-ardakanian-resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="hero-links">
+          <a href="https://www.linkedin.com/in/behnamardakanian" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/bardakanian" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </p>
       </div>
       <aside class="hero-card reveal" aria-label="Profile overview">
         <div class="portrait-frame">
@@ -100,25 +79,6 @@
         </div>
         <div class="availability"><span></span> Expected graduation · December 2026</div>
       </aside>
-    </section>
-
-    <section id="about" class="section about">
-      <div class="section-heading reveal">
-        <p class="eyebrow">About</p>
-        <h2>Technical fluency.<br>Business perspective.</h2>
-      </div>
-      <div class="about-copy reveal">
-        <p>I’m an MBA candidate and Computer Information Systems graduate pursuing Customer Success and Technical Account Management roles. I enjoy understanding customer needs, explaining technical issues clearly, and helping people put technology to work.</p>
-        <p>I’m learning how to apply AI to everyday business workflows, combining hands-on development with business judgment. My focus is practical: useful tools, clear documentation, and better customer experiences.</p>
-        <div class="capabilities" aria-label="Areas of focus">
-          <span>Business and requirements analysis</span>
-          <span>AI-assisted workflow design</span>
-          <span>AWS troubleshooting and support</span>
-          <span>Python application development</span>
-          <span>Technical documentation</span>
-          <span>Customer and stakeholder communication</span>
-        </div>
-      </div>
     </section>
 
     <section class="impact section" aria-label="Career highlights">
@@ -136,10 +96,82 @@
         <p class="impact-number">1st</p>
         <h3>City resource hub</h3>
         <p>Helped shape San Ramon’s first centralized online resource hub for residents ages 18–25 by advising city leaders on young-adult engagement.</p>
-        <a class="button secondary" href="https://www.sanramon.ca.gov/our_city/departments_and_divisions/parks_community_services/young_adults" target="_blank" rel="noopener noreferrer">View the City resource page <span aria-hidden="true">↗</span></a>
       </article>
     </section>
 
+    <section id="projects" class="section leadership">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Featured projects</p>
+        <h2>From user needs to working products.</h2>
+      </div>
+      <div class="leadership-grid">
+        <article class="leadership-card featured-project-card reveal">
+          <div class="featured-project-copy">
+            <p class="card-kicker">Main project · Python · PySide6</p>
+            <h3>Startup CEO Simulator</h3>
+            <p>An offline strategy simulation that shows how pricing, hiring, product investment, and funding trade off growth, runway, and founder ownership.</p>
+            <ul class="project-facts">
+              <li>Lead a fictional SaaS company through 12 quarters.</li>
+              <li>A transparent rules engine with seeded market events and board dilemmas.</li>
+              <li>Three board objectives and an exportable PDF board report.</li>
+            </ul>
+            <a class="button secondary" href="https://github.com/bardakanian/startup-ceo-simulator" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="featured-project-preview" href="https://github.com/bardakanian/startup-ceo-simulator" target="_blank" rel="noopener noreferrer" aria-label="View the Startup CEO Simulator project on GitHub">
+            <img src="startup-ceo-simulator.png?v=2026-11-02" alt="Startup CEO Simulator strategy canvas showing company metrics, a board decision, management choices, and expected business effects" width="1440" height="940" loading="lazy" decoding="async">
+          </a>
+        </article>
+
+        <article class="leadership-card featured-project-card customer-success-card reveal">
+          <div class="featured-project-copy">
+            <p class="card-kicker">Customer success analytics · Python · SQLite</p>
+            <h3>Customer Success Intelligence Dashboard</h3>
+            <p>A desktop dashboard for prioritizing accounts and recurring revenue at risk, built on fictional SaaS customer data.</p>
+            <ul class="project-facts">
+              <li>Explainable health scores and 12-week health trends.</li>
+              <li>Multi-signal risk detection with ARR-at-risk and renewal-window analysis.</li>
+              <li>Customer 360 views with recommended actions.</li>
+            </ul>
+            <a class="button secondary" href="https://github.com/bardakanian/customer-success-intelligence-dashboard" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="featured-project-preview" href="https://github.com/bardakanian/customer-success-intelligence-dashboard" target="_blank" rel="noopener noreferrer" aria-label="View the Customer Success Intelligence Dashboard project on GitHub">
+            <img src="customer-success-intelligence-dashboard.png?v=2026-11-02" alt="Customer Success Intelligence Dashboard showing portfolio KPIs, health and ARR distribution, portfolio insights, and a 12-week health trend" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+        </article>
+
+        <article class="leadership-card featured-project-card photo-library-card reveal">
+          <div class="featured-project-copy">
+            <p class="card-kicker">My first Claude Code project · Python</p>
+            <h3>Photo Library</h3>
+            <p>A fast, private desktop library for photos and videos that stays smooth with 50,000+ items, with nothing leaving the computer.</p>
+            <ul class="project-facts">
+              <li>Version 1.0 shipped on October 28, 2026, the day the repository was created.</li>
+              <li>39 releases in about six weeks; 26 of 30 commits co-authored with Claude.</li>
+              <li>I set the direction, then reviewed, tested, and refined each change.</li>
+            </ul>
+            <a class="button secondary" href="https://github.com/bardakanian/PhotoLibrary" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="featured-project-preview" href="https://github.com/bardakanian/PhotoLibrary" target="_blank" rel="noopener noreferrer" aria-label="View the Photo Library project on GitHub">
+            <img src="photo-library.png?v=2026-12-06" alt="Photo Library showing a month of photos in a grid, a sidebar of people, groups and albums, and an info panel for four selected photos" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+        </article>
+
+        <article class="leadership-card side-projects-card reveal">
+          <p class="card-kicker">Side projects</p>
+          <h3>Privacy-first desktop tools in Python and PySide6.</h3>
+          <ul class="side-project-list">
+            <li>
+              <a href="https://github.com/bardakanian/on-this-day-photo-viewer" target="_blank" rel="noopener noreferrer">On This Day Photo Viewer <span aria-hidden="true">↗</span></a>
+              <span>Resurfaces local photos and videos captured on the same day in prior years.</span>
+            </li>
+            <li>
+              <a href="https://github.com/bardakanian/HEIC-to-JPG" target="_blank" rel="noopener noreferrer">HEIC to JPG Converter <span aria-hidden="true">↗</span></a>
+              <span>Batch-converts HEIC and HEIF photos to JPEG locally, preserving metadata.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
     <section id="experience" class="section experience">
       <div class="section-heading reveal">
@@ -180,71 +212,22 @@
       </div>
     </section>
 
-    <section id="projects" class="section leadership">
+    <section id="about" class="section about">
       <div class="section-heading reveal">
-        <p class="eyebrow">Featured projects</p>
-        <h2>From user needs to working products.</h2>
+        <p class="eyebrow">About</p>
+        <h2>Technical fluency.<br>Business perspective.</h2>
       </div>
-      <div class="leadership-grid">
-        <article class="leadership-card featured-project-card reveal">
-          <div class="featured-project-copy">
-            <p class="card-kicker">Main featured project · MBA strategy simulation · Python · PySide6</p>
-            <h3>Startup CEO Simulator</h3>
-            <p>Created an offline MBA strategy simulation where players lead a fictional SaaS company through 12 quarters, setting price, marketing, product investment, hiring, and funding through a transparent rules engine. Seeded market events, board dilemmas, three board objectives, and an exportable PDF board report make each run an interactive case study.</p>
-            <p class="project-relevance"><strong>Business relevance:</strong> Shows how pricing, hiring, product investment, and funding trade off growth, runway, and founder ownership.</p>
-            <a class="button secondary" href="https://github.com/bardakanian/startup-ceo-simulator" target="_blank" rel="noopener noreferrer">View main project on GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-          <a class="featured-project-preview" href="https://github.com/bardakanian/startup-ceo-simulator" target="_blank" rel="noopener noreferrer" aria-label="View the Startup CEO Simulator project on GitHub">
-            <img src="startup-ceo-simulator.png?v=2026-11-02" alt="Startup CEO Simulator strategy canvas showing company metrics, a board decision, management choices, and expected business effects" width="1440" height="940" loading="lazy" decoding="async">
-          </a>
-        </article>
-
-        <article class="leadership-card featured-project-card customer-success-card reveal">
-          <div class="featured-project-copy">
-            <p class="card-kicker">Customer success analytics · Python · PySide6 · SQLite</p>
-            <h3>Customer Success Intelligence Dashboard</h3>
-            <p>Built a desktop dashboard using fictional SaaS customer data, with explainable health scores, 12-week health trends, multi-signal risk detection, ARR-at-risk and renewal-window analysis, Customer 360 views, and recommended actions.</p>
-            <p class="project-relevance"><strong>Business relevance:</strong> Demonstrates account prioritization and analysis of recurring revenue at risk.</p>
-            <a class="button secondary" href="https://github.com/bardakanian/customer-success-intelligence-dashboard" target="_blank" rel="noopener noreferrer">View the dashboard on GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-          <a class="featured-project-preview" href="https://github.com/bardakanian/customer-success-intelligence-dashboard" target="_blank" rel="noopener noreferrer" aria-label="View the Customer Success Intelligence Dashboard project on GitHub">
-            <img src="customer-success-intelligence-dashboard.png?v=2026-11-02" alt="Customer Success Intelligence Dashboard showing portfolio KPIs, health and ARR distribution, portfolio insights, and a 12-week health trend" width="1440" height="900" loading="lazy" decoding="async">
-          </a>
-        </article>
-
-        <article class="leadership-card featured-project-card photo-library-card reveal">
-          <div class="featured-project-copy">
-            <p class="card-kicker">My first Claude Code project · Python · PySide6 · SQLite</p>
-            <h3>Photo Library</h3>
-            <p>The first project I built with Claude Code: a fast, private desktop library for photos and videos, with month and year views, albums, date-aware search, on-device face grouping into People, Live Photos, and automatic updates when files change. It stays smooth with 50,000+ items, and nothing leaves the computer.</p>
-            <ul class="project-facts">
-              <li>Version 1.0 shipped on October 28, 2026, the day the repository was created.</li>
-              <li>39 releases in about six weeks, each recorded in a changelog.</li>
-              <li>26 of 30 commits co-authored with Claude.</li>
-              <li>Automated tests for the indexer, database, face grouping, folder watching, and more.</li>
-            </ul>
-            <p class="project-relevance"><strong>How I worked:</strong> I set the direction and requirements, then reviewed, tested, and refined each change, shipping in small releases.</p>
-            <a class="button secondary" href="https://github.com/bardakanian/PhotoLibrary" target="_blank" rel="noopener noreferrer">View Photo Library on GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-          <a class="featured-project-preview" href="https://github.com/bardakanian/PhotoLibrary" target="_blank" rel="noopener noreferrer" aria-label="View the Photo Library project on GitHub">
-            <img src="photo-library.png?v=2026-12-06" alt="Photo Library showing a month of photos in a grid, a sidebar of people, groups and albums, and an info panel for four selected photos" width="1440" height="900" loading="lazy" decoding="async">
-          </a>
-        </article>
-
-        <article class="leadership-card side-projects-card reveal">
-          <p class="card-kicker">Side projects</p>
-          <h3>Privacy-first desktop tools in Python and PySide6.</h3>
-          <ul class="side-project-list">
-            <li>
-              <a href="https://github.com/bardakanian/on-this-day-photo-viewer" target="_blank" rel="noopener noreferrer">On This Day Photo Viewer <span aria-hidden="true">↗</span></a>
-              <span>Resurfaces local photos and videos captured on the same day in prior years.</span>
-            </li>
-            <li>
-              <a href="https://github.com/bardakanian/HEIC-to-JPG" target="_blank" rel="noopener noreferrer">HEIC to JPG Converter <span aria-hidden="true">↗</span></a>
-              <span>Batch-converts HEIC and HEIF photos to JPEG locally, preserving metadata.</span>
-            </li>
-          </ul>
-        </article>
+      <div class="about-copy reveal">
+        <p>I’m an MBA candidate and Computer Information Systems graduate pursuing Customer Success and Technical Account Management roles. I enjoy understanding customer needs, explaining technical issues clearly, and helping people put technology to work.</p>
+        <p>I’m learning how to apply AI to everyday business workflows, combining hands-on development with business judgment. My focus is practical: useful tools, clear documentation, and better customer experiences.</p>
+        <div class="capabilities" aria-label="Areas of focus">
+          <span>Business and requirements analysis</span>
+          <span>AI-assisted workflow design</span>
+          <span>AWS troubleshooting and support</span>
+          <span>Python application development</span>
+          <span>Technical documentation</span>
+          <span>Customer and stakeholder communication</span>
+        </div>
       </div>
     </section>
 
@@ -263,6 +246,7 @@
           <p class="card-kicker">Community · 2023–2024</p>
           <h3>Young Adult Community Advocate</h3>
           <p>Collaborated with City of San Ramon leaders to identify engagement gaps for residents ages 18–25 and develop recommendations for a centralized online resource hub.</p>
+          <a class="credential-link" href="https://www.sanramon.ca.gov/our_city/departments_and_divisions/parks_community_services/young_adults" target="_blank" rel="noopener noreferrer">View the City resource page <span aria-hidden="true">↗</span></a>
         </article>
         <article class="leadership-card reveal">
           <p class="card-kicker">Campus · August 2021 — May 2022</p>
@@ -351,6 +335,6 @@
     <a href="#top">Back to top ↑</a>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2026-12-07"></script>
 </body>
 </html>
